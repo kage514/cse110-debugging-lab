@@ -5,7 +5,7 @@
 
 ---
 
-## Ticket <1>: <Stats always say "Stats unavailable">
+## Ticket 1: Stats always say "Stats unavailable"
 
 ### Actual cause
 
@@ -37,7 +37,7 @@ The Stats unavailable dissapeared and states are shown on the menu.
 
 ---
 
-## Ticket <2>: <Best score always shows 0>
+## Ticket 2: Best score always shows 0
 
 ### Actual cause
 
@@ -65,7 +65,7 @@ In main menu, it shows Best:19 instead of Best:0
 
 ---
 
-## Ticket <3>: <The lemon only lands in four spots>
+## Ticket 3: The lemon only lands in four spots
 
 ### Actual cause
 
@@ -92,7 +92,7 @@ I played the game and the position of the lemon is now randomized.
 
 ---
 
-## Ticket <4>: <Stuck on the Game Over screen>
+## Ticket 4: Stuck on the Game Over screen
 
 ### Actual cause
 
@@ -122,7 +122,7 @@ I played the game and confirmed that the Game Over sound played once and the sco
 
 ---
 
-## Ticket <5>: <Leaderboard dates show "undefined">
+## Ticket 5: Leaderboard dates show "undefined"
 
 ### Actual cause
 
