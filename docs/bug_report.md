@@ -1,7 +1,7 @@
 # Lemon Clicker Bug Report
 
-**Name:**
-**Tickets solved:** <!-- e.g. 1, 2, 3, 5, 6 (at least five) -->
+**Name:Haoyang Song**
+**Tickets solved: 1** <!-- e.g. 1, 2, 3, 5, 6 (at least five) -->
 
 Copy the template below once for each ticket you solved. 
 
@@ -45,3 +45,35 @@ Copy the template below once for each ticket you solved.
 ### Confirming the fix
 
 <!-- How did you confirm the problem is gone? -->
+
+---
+
+## Ticket <1>: <Stats always say "Stats unavailable">
+
+### Actual cause
+
+
+**File / function:**
+File: src\MenuScreen\MenuScreenController.ts / Function: loadStatsFromServer()
+
+**What was wrong:**
+loadStatsFromServer requested /api/stat. But the in server\index.ts, the route is defined as /api/stats.
+The missing s caused the request to fail and stats in updateStats() to be null.
+
+### Fix
+
+I changed /api/stat in loadStatsFromServer() to /api/stats. This fixed the problem since it is aligned with server\index.ts.
+
+### How did you find it?
+
+#### Backward tracing
+
+1. **Symptom:** The start screen displayed “Stats unavailable” even though the leaderboard contained a saved score.
+2. **Traced back to:** I started in MenuScreenView.updateStats() at this.statsText.text("Stats unavailable"). That line runs when stats is null, so I looked for where updateStats() gets its argument.
+3. **Traced back to:** In MenuScreenController.refreshStats(), I saw that stats starts as null and stays null if loadStatsFromServer() throws. I followed that call.
+4. **Traced back to:** In loadStatsFromServer(), the code looks for information in /api/stat, so I narrowed it down to server\index.ts and loadStatsFromServer()
+5. **Buggy code:** loadStatsFromServer() calls fetch("/api/stat"). The missing s causes Express to fail.
+
+### Confirming the fix
+
+The Stats unavailable dissapeared and states are shown on the menu.
