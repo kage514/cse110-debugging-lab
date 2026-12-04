@@ -1,8 +1,7 @@
 # Lemon Clicker Bug Report
 
 **Name:Haoyang Song**
-**Tickets solved:** 1, 2, 3, 4 <!-- e.g. 1, 2, 3, 5, 6 (at least five) -->
-
+**Tickets solved:** 1, 2, 3, 4, 5
 
 ---
 
@@ -120,3 +119,30 @@ I changed GameScreenController.ts, line 87 of endGame()  this.stopTimer; to this
 ### Confirming the fix
 
 I played the game and confirmed that the Game Over sound played once and the score was saved once.
+
+---
+
+## Ticket <5>: <Leaderboard dates show "undefined">
+
+### Actual cause
+
+**File / function:** server/index.ts / app.post("/api/leaderboard"...)
+
+**What was wrong:** Line 37, the server saved new score’s date under time, while ResultsScreenView.updateLeaderboard() read entry.timestamp.
+
+### Fix
+
+I changed time to timestamp and updated type LeaderboardEntry = { score: number; timestamp: string }. So the field names are aligned.
+
+### How did you find it?
+
+#### Backward tracing
+
+1. **Symptom:** The Game Over leaderboard showed the correct scores, but the date next to each newly saved score appeared as undefined.
+2. **Traced back to:** In ResultsScreenView.updateLeaderboard(), I saw that the date is displayed using entry.timestamp. I followed the entries argument back to the results controller.
+3. **Traced back to:** ResultsScreenController.showResultsFromServer() passes the leaderboard returned by submitScoreToServer() to the view. I followed that to the /api/leaderboard in index.ts in server.
+4. **Buggy code:** In server/index.ts, line 37 saves the date under time. The frontend reads timestamp, so that property is undefined.
+
+### Confirming the fix
+
+I played the game and I see my new score with correct data on the result screen.
